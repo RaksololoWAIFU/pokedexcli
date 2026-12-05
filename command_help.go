@@ -4,12 +4,15 @@ import (
 	"fmt"
 )
 
-func commandHelp(*config) error {
+func commandHelp(cfg *config, args ...string) error {
+
 	fmt.Println(`Welcome to the Pokedex!
 Usage:
 
-help: Displays a help message
-exit: Exit the Pokedex`)
+`)
+	for _, cmd := range cfg.commands {
+		fmt.Printf("%s: %s\n", cmd.name, cmd.description)
+	}
 	return nil
 
 }
